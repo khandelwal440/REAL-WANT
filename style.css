@@ -289,7 +289,7 @@ dialog{width:min(440px,100%)}@media (max-width:600px){dialog{width:100%}}
 /* ---------- footer: words left, links right, two hands in the middle behind the name ---------- */
 footer{--nh:calc((100vw - 2*var(--side))*.141);--w:min(28.5vw,60svh,620px);--m:calc(var(--nh) + var(--w)*.37)}
 .sign{position:relative}.sign .name{position:relative;z-index:1;height:var(--nh)}.ftop{position:relative;z-index:2}
-.cheers{position:absolute;left:calc(var(--side)*-1);right:calc(var(--side)*-1);bottom:0;height:calc(var(--m) + var(--w)*.6);overflow:hidden;pointer-events:none}.cheers.wait{visibility:hidden}.cheers.go{visibility:visible}
+.cheers{--x:calc(50% - (100vw - 2*var(--side))*.0155);position:absolute;left:calc(var(--side)*-1);right:auto;width:calc(100% + 2*var(--side))!important;max-width:none!important;bottom:0;height:calc(var(--m) + var(--w)*.6);overflow:hidden;pointer-events:none}.cheers.wait{visibility:hidden}.cheers.go{visibility:visible}
 @media (min-width:901px){
   footer{--nh:min(calc((100vw - 2*var(--side))*.141),22svh);padding-top:clamp(84px,min(8.6vw,15svh),136px);padding-bottom:12px}
   .ftop{grid-template-columns:auto auto;justify-content:space-between;align-items:end;gap:0}.hi,.ftop nav{padding-bottom:clamp(18px,4svh,48px)}
@@ -343,8 +343,8 @@ footer{--nh:calc((100vw - 2*var(--side))*.141);--w:min(28.5vw,60svh,620px);--m:c
 @media (max-width:900px){.base .mark{width:clamp(150px,46vw,220px)}.base .small{margin-top:8px}}
 
 /* ---------- footer: two hands bring up ONE big biscuit, snap it, and its milk runs down onto the name ---------- */
-.cheers::before{content:"";position:absolute;left:calc(50% + var(--w)*.014);bottom:0;width:0;height:var(--m)}
-.duo{position:absolute;left:calc(50% - var(--w)*1.1111);width:calc(var(--w)*2.2222);aspect-ratio:2000/1500;bottom:calc(var(--m) - var(--w)*1.0444)}
+.cheers::before{content:"";position:absolute;left:var(--x);bottom:0;width:0;height:var(--m)}
+.duo{position:absolute;left:calc(var(--x) - var(--w)*1.1111);width:calc(var(--w)*2.2222);aspect-ratio:2000/1500;bottom:calc(var(--m) - var(--w)*1.0444)}
 .duo img{position:absolute;height:auto;max-width:none}.duo .bl,.duo .br{opacity:0}
 .duo .hl{left:11.200%;top:18.200%;width:33.000%;transform-origin:117.58% 45.25%}
 .duo .hr{left:56.200%;top:31.733%;width:32.750%;transform-origin:-18.93% 33.47%}
@@ -353,7 +353,7 @@ footer{--nh:calc((100vw - 2*var(--side))*.141);--w:min(28.5vw,60svh,620px);--m:c
 .duo .bw{left:37.800%;top:21.267%;width:24.500%;transform-origin:49.80% 97.73%}
 .duo .tl{left:36.150%;top:41.467%;width:8.050%;transform-origin:172.05% 220.78%}
 .duo .tr{left:56.200%;top:38.733%;width:8.300%;transform-origin:-74.70% 131.88%}
-.pour{position:absolute;left:calc(50% - var(--w)*.09);bottom:calc(var(--nh) - 4px);width:calc(var(--w)*.2);height:calc(var(--w)*.46);overflow:visible;fill:url(#mk)}.pour path{opacity:0;transform-box:view-box}
+.pour{position:absolute;left:calc(var(--x) - var(--w)*.1058);bottom:calc(var(--nh) - 4px);width:calc(var(--w)*.2);height:calc(var(--w)*.46);overflow:visible;fill:url(#mk)}.pour path{opacity:0;transform-box:view-box}
 .cheers.go::before{animation:clink 1.75s linear}@keyframes clink{to{visibility:visible}}
 .go .duo{animation:lift 1.75s both}
 @keyframes lift{0%{transform:translateY(calc(var(--m) + var(--w)*.62));animation-timing-function:cubic-bezier(.2,.8,.3,1)}56%{transform:none}66%{transform:translateY(1%) rotate(-1.2deg)}76%{transform:translateY(1%) rotate(1.2deg)}86%{transform:translateY(1.2%) rotate(-1.4deg)}94%{transform:translateY(1.4%) rotate(1deg)}100%{transform:none}}
@@ -391,11 +391,6 @@ footer{--nh:calc((100vw - 2*var(--side))*.141);--w:min(28.5vw,60svh,620px);--m:c
 .set .spot.spot{width:clamp(120px,11.6vw,184px)}.set .spot.a{left:-22%;top:-8%}.set .spot.e{left:-33%;top:27%;rotate:5deg}.set .spot.c{left:-22%;bottom:3%}.set .spot.b{right:-20%;top:-9%}.set .spot.d{right:-31%;top:27%;rotate:-5deg}.set .spot.f{right:-20%;bottom:3%;rotate:7deg}
 @media (min-width:901px) and (min-aspect-ratio:7/6){.set.one{right:calc(4.6vw + min(6.6vw,104px));height:min(74%,42vw)}.s3 .say{padding-top:clamp(26px,5svh,64px)}}
 @media (max-width:900px),(max-aspect-ratio:7/6){.set .spot.spot{width:clamp(82px,25vw,132px);max-width:14.5svh}.set .spot.a{left:-17%;top:-12%}.set .spot.e{left:-14%;top:27%}.set .spot.c{left:-15%;bottom:-2%}.set .spot.b{right:-17%;top:-12%}.set .spot.d{right:-20%;top:27%}.set .spot.f{right:-15%;bottom:-2%}}
-/* shop: what goes in sits round the pack, what stays out stands under it */
-.show{container-type:inline-size;--n:20cqw}.show .pack{height:calc((100% - var(--n))*.84);bottom:calc(var(--n) + 4%)}.show .sh1{bottom:calc(var(--n) + 1.5%)}
-.show .stuck.stuck{width:25cqw;max-width:none}.show .g1{left:3%;right:auto;top:4%;rotate:-7deg}.show .g2{right:3%;top:4%;rotate:7deg}.show .g3{left:3%;right:auto;top:auto;bottom:calc(var(--n) + 6%);rotate:6deg}.show .g4{right:2%;top:auto;bottom:calc(var(--n) + 6%);rotate:-3deg}
-.show .nos{left:2cqw;right:2cqw;bottom:2cqw;display:flex;flex-wrap:wrap;justify-content:center;gap:1cqw}.show .nos .stuck.stuck{position:relative;inset:auto;width:18cqw;rotate:none}.show .nos .stuck:nth-child(odd){rotate:-3deg}.show .nos .stuck:nth-child(even){rotate:3deg}
-@media (max-width:600px){.show{--n:61cqw;height:calc(108vw + 58vw)}.show .stuck.stuck{width:30cqw}.show .g1,.show .g3{left:1.5%}.show .g2,.show .g4{right:1.5%}.show .nos .stuck.stuck{width:29.5cqw}.show .pack{height:calc((100% - var(--n))*.8)}}
 /* new sticker parts: how each one moves */
 .ani.ani.ani.m-butter .lb{transform-origin:50% 68%;animation-name:jelly;animation-duration:1.9s}.ani.ani.ani.m-keep .lb{transform-origin:50% 66%;animation-name:nono;animation-duration:2.6s}.ani.ani.ani.m-palm .lb{transform-origin:50% 70%;animation-name:sway;animation-duration:2.8s}.ani.ani.ani.m-veg .lb{transform-origin:36% 76%;animation-name:wobble;animation-duration:1.6s}.ani.ani.ani.m-cane .lb{transform-origin:25% 66%;animation-name:hop;animation-duration:2.6s}
 @media (min-width:901px) and (min-aspect-ratio:7/6) and (max-height:720px){.set .spot.spot{width:20svh}.set .spot.a,.set .spot.c{left:-36%}.set .spot.e{left:-54%}.set .spot.b,.set .spot.f{right:-34%}.set .spot.d{right:-45%}.set.one{right:calc(4.6vw + 16svh)}}
@@ -403,3 +398,21 @@ footer{--nh:calc((100vw - 2*var(--side))*.141);--w:min(28.5vw,60svh,620px);--m:c
 @media (min-width:901px) and (min-aspect-ratio:7/6){.s1 .huge{translate:0 var(--amp)}.s2 .say,.s3 .say{border-top:calc(var(--amp)*1.4) solid transparent}}
 @media (max-width:900px),(max-aspect-ratio:7/6){.hero{padding-top:var(--amp)}}
 @media (min-width:901px) and (max-width:1240px) and (min-aspect-ratio:7/6){.set.one{height:min(29vw,46svh)!important;right:14vw;bottom:9%}.set .spot.spot{width:min(10.5vw,17svh)}.set .spot.a,.set .spot.c{left:-28%}.set .spot.e{left:-42%}.set .spot.b,.set .spot.f{right:-28%}.set .spot.d{right:-42%}.set .spot.a,.set .spot.b{top:-16%}}
+
+/* ---------- handwritten notes with arrows, in the banners and in the shop ---------- */
+.ink{position:absolute;overflow:visible!important;pointer-events:none;z-index:4}.ink text{font:400 78px/1 "Caveat Brush","Segoe Print",cursive;text-anchor:middle;fill:var(--pen);stroke:var(--edge);stroke-width:12px;stroke-linejoin:round;paint-order:stroke}
+.ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink .l{stroke:var(--pen);stroke-width:9px}.ink .u{stroke:var(--edge);stroke-width:19px}
+.i1{--pen:#0f4fb8;--edge:#ffd0d6;inset:0;width:100%;height:100%}.i1 text{font-size:66px}.i1 .big{display:none}.i3{--pen:#fff;--edge:#d81f2a}.i3 .red{--pen:#d81f2a;--edge:#fff}.i4{--pen:#46291f;--edge:#fff3df}
+@media (min-width:901px) and (min-aspect-ratio:7/6){.i1 .big{display:block;--edge:#fff}}
+.set.one .i3{width:112%;height:auto;left:-6%;bottom:-2%}
+.i3 text{font-size:94px!important}.i3 .l{stroke-width:11px}.i3 .u{stroke-width:22px}
+.set.one.one{height:min(26vw,60%)!important;right:calc(min(14.5vw,33svh) + 2vw);bottom:9%}
+@media (max-width:900px),(max-aspect-ratio:7/6){.set.one.one{height:min(44vw,29svh)!important;right:auto;bottom:auto;left:0;margin-top:34px}.s3{--t:calc(58px + min(12vw,8svh))}}
+.ink.wait text,.ink.wait path{opacity:0}.ink.go text{animation:land .45s var(--d) cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+.ink.go .l:not(.h),.ink.go .u:not(.h){stroke-dasharray:1;animation:draw .5s calc(var(--d) + .3s) ease-out both}.ink.go .h{animation:show .15s calc(var(--d) + .75s) both}
+@keyframes land{0%{opacity:0;transform:scale(.5) rotate(-8deg)}to{opacity:1;transform:none}}@keyframes draw{0%{opacity:1;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
+@media (min-width:901px) and (max-width:1240px) and (min-aspect-ratio:7/6){.i1 .big{display:none}.s1 .set{translate:-2.2vw 0}}
+/* shop picture: the pack in the middle, every note tied to it by its own arrow */
+.show{container-type:inline-size;overflow:hidden;--p:min(61%,71cqw);--b:calc(var(--p)*.4 + 2%);background:radial-gradient(60% 50% at 50% 36%,#fff,transparent),linear-gradient(#ffeccb 58%,#fbdfb4 58%,#fff0d6)}
+.show .pack{height:var(--p);bottom:var(--b)}.show .i4{height:var(--p);bottom:var(--b);width:auto;aspect-ratio:.76;left:50%;transform:translateX(-50%)}.show .sh1{height:9%;bottom:calc(var(--b) - 2.5%)}.i4 .no{--pen:#c9141d}
+@media (max-width:600px){.show{height:calc((100vw - 28px)*1.17)}}

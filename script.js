@@ -121,3 +121,9 @@ if (!still) {
     const step = (t) => { const dt = Math.min(50, t - last); last = t; if (seen && !paused) { off = (off + dt * 0.06) % unit; tp.setAttribute('startOffset', -off); } requestAnimationFrame(step); }; requestAnimationFrame(step);
   }
 }
+
+/* ---------- handwritten notes: the words land, then each arrow draws itself ---------- */
+if (!still) {
+  const pen = new IntersectionObserver((all) => all.forEach(({ target: t, intersectionRatio: r }) => { if (r > 0.45) t.classList.add('go'); else if (r === 0) t.classList.remove('go'); }), { threshold: [0, 0.5] });
+  $$('.ink').forEach((k) => { k.classList.add('wait'); k.querySelectorAll('.nt').forEach((n, i) => n.style.setProperty('--d', `${(k.matches('.i3') ? 0.9 : 0.25) + i * 0.22}s`)); pen.observe(k); });
+}
