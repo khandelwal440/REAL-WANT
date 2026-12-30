@@ -105,3 +105,19 @@ if (!still) {
   new IntersectionObserver(([e]) => { if (!e.isIntersecting || on) return; on = true; load().then(() => { if (on) cheers.classList.add('go'); }); }, { threshold: 0.5 }).observe($('footer .name'));
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) { on = false; cheers.classList.remove('go'); } }).observe(foot);
 }
+
+/* ---------- the ribbon: draw the wave to the width of the page, then let the words ride along it ---------- */
+{
+  const rib = $('.rib'), tp = rib.querySelector('textPath'), ride = rib.querySelector('#ride'), one = ['MADE WITH CLEAN INGREDIENTS.', 'Real Milk.', 'Real Butter.', 'Organic Wheat Flour.', 'Organic Cane Sugar.'].map((w) => w + '\u00a0'.repeat(6)).join(''); let unit = 0, off = 0, last = 0, seen = true, width = 0;
+  const draw = () => {
+    const css = getComputedStyle(rib), W = rib.clientWidth, H = rib.clientHeight, band = parseFloat(css.getPropertyValue('--band')), amp = (H - band) / 2, L = Math.min(900, Math.max(430, W * 0.47)); width = W;
+    let d = `M${-L} ${H / 2}`; for (let x = -L, up = 1; x < W + L; x += L / 2, up = -up) d += `C${x + L * 0.182} ${H / 2 - up * amp * 1.33} ${x + L * 0.318} ${H / 2 - up * amp * 1.33} ${x + L / 2} ${H / 2}`;
+    ride.setAttribute('d', d); rib.querySelector('.band').setAttribute('d', d); rib.querySelector('.above').setAttribute('d', `${d}V-9H${-L}Z`);
+    tp.textContent = one; unit = tp.getComputedTextLength() || 1; tp.textContent = one.repeat(Math.ceil(ride.getTotalLength() / unit) + 1); tp.setAttribute('startOffset', -off % unit);
+  };
+  draw(); document.fonts.ready.then(draw); addEventListener('resize', () => { if (rib.clientWidth !== width) draw(); });
+  if (!still) {
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(rib);
+    const step = (t) => { const dt = Math.min(50, t - last); last = t; if (seen && !paused) { off = (off + dt * 0.06) % unit; tp.setAttribute('startOffset', -off); } requestAnimationFrame(step); }; requestAnimationFrame(step);
+  }
+}
