@@ -422,3 +422,12 @@ footer{--nh:calc((100vw - 2*var(--side))*.141);--w:min(28.5vw,60svh,620px);--m:c
 .rib{position:sticky;top:calc(var(--bar) - 1px);z-index:9}.rib .shade{fill:none;stroke:rgb(0 16 60/.22);stroke-width:var(--band);transform:translateY(5px)}
 @media (min-width:901px){.show{top:calc(var(--top) + 14px);height:min(100svh - var(--top) - 34px,50vw,78svh)}}
 @media (max-height:480px){:root{--top:var(--bar)}.rib{position:relative;top:0}}
+
+/* milk spilling from the red section over the blue one */
+.spill{--w:max(100%,860px);position:absolute;z-index:3;left:50%;top:0;width:var(--w);max-width:none;height:auto;transform:translate(-50%,-28.5%);pointer-events:none;overflow:visible}
+.spill .mk,.spill .bead{fill:#fff}.spill .sd{fill:rgb(0 16 60/.2);transform:translateY(8px)}.spill .cr{fill:none;stroke:#f3e4cd;stroke-width:7;stroke-linecap:round}
+.spill .bead{animation:bead 4.6s 1s ease-in infinite both}.spill .b2{animation-delay:3.1s}
+@keyframes bead{0%,30%{transform:none;opacity:1}78%{transform:translateY(190px);opacity:1}86%,100%{transform:translateY(215px);opacity:0}}
+.why{padding-top:clamp(172px,18.6vw,350px)}@media (max-width:600px){.why{padding-top:156px}}
+@media (prefers-reduced-motion:reduce){.spill .bead{animation:none}}
+@media (min-width:901px){.about>div:first-child{padding-bottom:clamp(130px,15vw,290px)}}
