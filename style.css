@@ -416,3 +416,9 @@ footer{--nh:calc((100vw - 2*var(--side))*.141);--w:min(28.5vw,60svh,620px);--m:c
 .show{container-type:inline-size;overflow:hidden;--p:min(61%,71cqw);--b:calc(var(--p)*.4 + 2%);background:radial-gradient(60% 50% at 50% 36%,#fff,transparent),linear-gradient(#ffeccb 58%,#fbdfb4 58%,#fff0d6)}
 .show .pack{height:var(--p);bottom:var(--b)}.show .i4{height:var(--p);bottom:var(--b);width:auto;aspect-ratio:.76;left:50%;transform:translateX(-50%)}.show .sh1{height:9%;bottom:calc(var(--b) - 2.5%)}.i4 .no{--pen:#c9141d}
 @media (max-width:600px){.show{height:calc((100vw - 28px)*1.17)}}
+
+/* the wavy ribbon stays under the menu all the way to the end of the page */
+:root{--top:calc(var(--bar) + var(--band) + var(--amp)*2)}html{scroll-padding-top:calc(var(--top) - 6px)}
+.rib{position:sticky;top:calc(var(--bar) - 1px);z-index:9}.rib .shade{fill:none;stroke:rgb(0 16 60/.22);stroke-width:var(--band);transform:translateY(5px)}
+@media (min-width:901px){.show{top:calc(var(--top) + 14px);height:min(100svh - var(--top) - 34px,50vw,78svh)}}
+@media (max-height:480px){:root{--top:var(--bar)}.rib{position:relative;top:0}}
