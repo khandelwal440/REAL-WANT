@@ -21,12 +21,12 @@ function showCart() {
   try { localStorage.setItem('realwant-box', JSON.stringify({ malai: cart })); } catch {}
 }
 const change = (by) => { cart = Math.min(MAX, Math.max(0, cart + by)); showCart(); $('#said').textContent = `${packs(cart)} in your box.`; };
-$('#add2').onclick = $('#add').onclick = () => {
+$$('#add,#add2').forEach((b) => { b.onclick = () => {
   change(1); if (still) return;
   const bar = $('#buybar'), from = (bar.classList.contains('on') && bar.offsetHeight ? bar.querySelector('img') : $('.pack')).getBoundingClientRect(), to = $('#openBox').getBoundingClientRect(), im = new Image(); im.src = 'assets/pack.webp?v=7'; im.className = 'fly'; im.alt = ''; im.style.cssText = `width:${from.width}px;height:${from.height}px`; document.body.append(im); setTimeout(() => im.remove(), 1000);
   const mid = (a) => [a.left + a.width / 2 - from.width / 2, a.top + a.height / 2 - from.height / 2], [x, y] = mid(from), [u, v] = mid(to);
   im.animate([{ transform: `translate(${x}px,${y}px) scale(.9)` }, { transform: `translate(${lerp(x, u, 0.55)}px,${Math.min(y, v) - 30}px) scale(.4) rotate(10deg)`, offset: 0.55 }, { transform: `translate(${u}px,${v}px) scale(.05) rotate(24deg)` }], { duration: 700, easing: 'ease-in-out' }).onfinish = () => { im.remove(); $('#openBox').animate({ transform: ['scale(1)', 'scale(1.18)', 'scale(1)'] }, 280); };
-};
+}; });
 $('#openBox').onclick = () => dialog.showModal();
 dialog.onclick = (e) => {
   const b = e.target.closest('[data-by]');
@@ -38,7 +38,7 @@ $('#menu').onclick = (e) => { if (e.target.closest('a')) $('#menu').open = false
 addEventListener('click', (e) => { if (!e.target.closest('#menu')) $('#menu').open = false; });
 
 /* ---------- phones: the buy bar follows, except where a buy button is already in view ---------- */
-{
+if ($('#buybar')) {
   const bar = $('#buybar'), here = new Set([$('.first')]);
   const show = () => { const on = !here.size; bar.classList.toggle('on', on); bar.inert = !on; };
   const near = new IntersectionObserver((all) => { all.forEach((e) => { if (e.isIntersecting) here.add(e.target); else here.delete(e.target); }); show(); });
@@ -46,7 +46,7 @@ addEventListener('click', (e) => { if (!e.target.closest('#menu')) $('#menu').op
 }
 
 /* ---------- banners: change every 6 seconds, wait while someone reads or uses them ---------- */
-{
+if ($('#slides')) {
   const box = $('.first'), slides = $('#slides'), dots = $$('.dots button:not(.pause)'), GAP = 6; let at = 0, wait = 0, busy = false, seen = true;
   const go = (n) => { wait = 0; slides.scrollTo({ left: n * slides.clientWidth, behavior: still ? 'auto' : 'smooth' }); };
   dots.forEach((b, n) => { b.onclick = () => go(n); });
@@ -84,13 +84,13 @@ if (!still) {
   const biscuit = ['Hey!', 'Mind the crumbs', 'That tickles', 'Dunk me already', 'Not the face', 'One more poke and I crumble'], cow = ['Moo.', 'Moo?', 'I’m eating', 'Do I know you?', 'Mooove along']; let b = 0, c = 0;
   const say = (x, y, words) => { const t = document.createElement('b'); t.className = 'bubble'; t.setAttribute('aria-hidden', 'true'); t.textContent = words; document.body.append(t); const w = t.offsetWidth / 2 + 10; t.style.left = `${Math.min(innerWidth - w, Math.max(w, x))}px`; t.style.top = `${Math.max(120, y - 26)}px`; setTimeout(() => t.remove(), 1500); };
   crumbs = (x, y, kind = '') => { for (let i = 0; i < 12; i++) { const k = document.createElement('i'), a = Math.random() * Math.PI * 2, r = 40 + Math.random() * 70, z = 5 + Math.random() * 8; k.className = `crumb ${kind}`; k.style.cssText = `left:${x}px;top:${y}px;width:${z}px;height:${z * 0.8}px`; document.body.append(k); k.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r - 40}px) rotate(200deg)`, opacity: 1, offset: 0.45 }, { transform: `translate(${Math.cos(a) * r * 1.3}px,${Math.sin(a) * r + 150}px) rotate(500deg)`, opacity: 0 }], { duration: 850, easing: 'ease-out' }); setTimeout(() => k.remove(), 840); } };
-  $$('.bk,.fbk,.b1,.b2,.mid img,.dunk img:not(.stuck),.stuck,.spot,.sheet li img:not(.ani img),.sheet .ani').forEach((im) => { im.classList.add('poke'); im.addEventListener('click', (e) => { say(e.clientX, e.clientY, biscuit[b++ % biscuit.length]); if (still) return; crumbs(e.clientX, e.clientY); im.animate({ rotate: ['0deg', '-9deg', '7deg', '-4deg', '0deg'], scale: ['1', '.93', '1.04', '1', '1'] }, 520); }); });
-  [$('.s2'), $('.tall'), $('.wide')].forEach((f) => { f.classList.add('moo'); f.addEventListener('click', (e) => { if (!e.target.closest('a,button,.poke')) say(e.clientX, e.clientY, cow[c++ % cow.length]); }); });
+  $$('.bis,.bk,.fbk,.b1,.b2,.mid img,.dunk img:not(.stuck),.stuck,.spot,.sheet li img:not(.ani img),.sheet .ani').forEach((im) => { im.classList.add('poke'); im.addEventListener('click', (e) => { say(e.clientX, e.clientY, biscuit[b++ % biscuit.length]); if (still) return; crumbs(e.clientX, e.clientY); im.animate({ rotate: ['0deg', '-9deg', '7deg', '-4deg', '0deg'], scale: ['1', '.93', '1.04', '1', '1'] }, 520); }); });
+  $$('.s2,.tall,.wide').forEach((f) => { f.classList.add('moo'); f.addEventListener('click', (e) => { if (!e.target.closest('a,button,.poke')) say(e.clientX, e.clientY, cow[c++ % cow.length]); }); });
 }
 
 /* ---------- header: mark the part of the page on screen ---------- */
-{
-  const parts = [['.first', '#top'], ['.about', '#about'], ['.why', '#about'], ['.shop', '#shop'], ['footer', '#contact']], links = $$('#nav nav a');
+if ($('#slides')) {
+  const parts = [['.first', '#top'], ['.about', 'about.html'], ['.why', 'about.html'], ['.shop', '#shop'], ['footer', '#contact']], links = $$('#nav nav a');
   const look = () => { const y = innerHeight * 0.4, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4; let now = end ? '#contact' : ''; if (!end) parts.forEach(([s, to]) => { const r = $(s).getBoundingClientRect(); if (r.top <= y && r.bottom > y) now = to; }); links.forEach((l) => { if (l.getAttribute('href') === now) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); }); };
   addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); look();
 }
